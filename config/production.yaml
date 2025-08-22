@@ -1,0 +1,66 @@
+# A股数据可视化平台 V1.1 - 生产环境配置
+
+database:
+  redis_host: "redis-server"
+  redis_port: 6379
+  redis_db: 0
+  redis_password: "${REDIS_PASSWORD}"
+  redis_max_connections: 50
+
+network:
+  timeout: 60
+  max_retries: 5
+  retry_delay: 2.0
+  max_retry_delay: 120.0
+  connection_pool_size: 20
+  enable_proxy: false
+  proxy_url: null
+
+cache:
+  memory_cache_size: 2000
+  memory_cache_ttl: 600   # 10分钟
+  redis_cache_ttl: 7200   # 2小时
+  file_cache_ttl: 86400   # 24小时
+  enable_cache: true
+
+api:
+  akshare_timeout: 60
+  tushare_token: "${TUSHARE_TOKEN}"
+  eastmoney_timeout: 60
+  eastmoney_page_size: 1000
+  eastmoney_max_pages: 10
+  eastmoney_request_delay: 0.5
+  data_validation_enabled: true
+  mock_data_enabled: false  # 严格禁止
+
+dash:
+  host: "0.0.0.0"
+  port: 8050
+  debug: false
+  dev_tools_hot_reload: false
+  dev_tools_ui: false
+  suppress_callback_exceptions: true
+
+logging:
+  level: "INFO"
+  enable_console: false
+  enable_file: true
+  max_file_size: 20971520  # 20MB
+  backup_count: 10
+
+monitoring:
+  enable_metrics: true
+  metrics_port: 9090
+  prometheus_enabled: true
+  prometheus_port: 9090
+  health_check_interval: 60
+  alert_email: "${ALERT_EMAIL}"
+  sentry_dsn: "${SENTRY_DSN}"
+
+cache:
+  redis_enabled: true
+  redis_host: "${REDIS_HOST:-localhost}"
+  redis_port: "${REDIS_PORT:-6379}"
+  redis_db: "${REDIS_DB:-0}"
+  redis_password: "${REDIS_PASSWORD}"
+  redis_ttl_seconds: 3600

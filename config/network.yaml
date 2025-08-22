@@ -1,0 +1,125 @@
+# A股数据可视化平台 V1.1 - 网络配置
+
+# 连接策略配置
+connection_strategies:
+  direct:
+    enabled: true
+    priority: 1
+    timeout: 30
+    max_retries: 3
+  
+  proxy:
+    enabled: false
+    priority: 2
+    timeout: 45
+    max_retries: 2
+    proxy_list:
+      - "http://proxy1.example.com:8080"
+      - "http://proxy2.example.com:8080"
+  
+  vpn:
+    enabled: false
+    priority: 3
+    timeout: 60
+    max_retries: 1
+  
+  mirror:
+    enabled: false
+    priority: 4
+    timeout: 30
+    max_retries: 2
+    mirror_sites:
+      - "https://mirror1.akshare.com"
+      - "https://mirror2.akshare.com"
+
+# 重试策略配置
+retry_strategies:
+  exponential_backoff:
+    base_delay: 1.0
+    max_delay: 60.0
+    multiplier: 2.0
+    jitter: true
+  
+  linear_backoff:
+    base_delay: 2.0
+    max_delay: 30.0
+    increment: 1.0
+  
+  fixed_delay:
+    delay: 5.0
+
+# 数据源配置
+data_sources:
+  akshare:
+    base_url: "https://akshare.akfamily.xyz"
+    timeout: 30
+    max_retries: 3
+    retry_strategy: "exponential_backoff"
+    headers:
+      User-Agent: "A股数据可视化平台/1.1.0"
+      Accept: "application/json"
+  
+  tushare:
+    base_url: "http://api.tushare.pro"
+    timeout: 30
+    max_retries: 3
+    retry_strategy: "exponential_backoff"
+    headers:
+      User-Agent: "A股数据可视化平台/1.1.0"
+      Content-Type: "application/json"
+  
+  eastmoney:
+    base_url: "https://push2.eastmoney.com"
+    timeout: 30
+    max_retries: 3
+    retry_strategy: "exponential_backoff"
+    headers:
+      User-Agent: "A股数据可视化平台/1.1.0"
+      Referer: "https://quote.eastmoney.com"
+
+# 健康检查配置
+health_check:
+  enabled: true
+  interval: 60  # 秒
+  timeout: 10
+  endpoints:
+    - url: "https://www.baidu.com"
+      method: "GET"
+      expected_status: 200
+    - url: "https://akshare.akfamily.xyz"
+      method: "GET"
+      expected_status: 200
+
+# 降级策略配置
+degradation:
+  error_rate_threshold: 0.5  # 错误率超过50%触发降级
+  response_time_threshold: 10.0  # 响应时间超过10秒触发降级
+  consecutive_failures_threshold: 5  # 连续失败5次触发降级
+  
+  levels:
+    normal:
+      description: "正常服务"
+      features:
+        - "real_time_data"
+        - "historical_data"
+        - "technical_indicators"
+        - "market_overview"
+    
+    limited:
+      description: "限制功能"
+      features:
+        - "cached_data"
+        - "basic_indicators"
+        - "market_overview"
+    
+    cached_only:
+      description: "仅缓存数据"
+      features:
+        - "cached_data"
+        - "basic_overview"
+    
+    offline:
+      description: "离线模式"
+      features:
+        - "static_data"
+        - "error_message"
